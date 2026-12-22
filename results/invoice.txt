@@ -1,0 +1,21 @@
+========================================
+             SMARTSTOCK POS             
+              SALES INVOICE             
+========================================
+
+Product: Wireless Mouse - Electronics Model 1
+Barcode: 100000000001
+Quantity: 1
+Unit Price: Rs. 3712.92
+Discount: Rs. 185.65
+GST: Rs. 423.27
+Amount: Rs. 3950.55
+----------------------------------------
+
+Subtotal: Rs. 3712.92
+Total Discount: Rs. 185.65
+Total GST: Rs. 423.27
+Grand Total: Rs. 3950.55
+========================================
+          THANK YOU! VISIT AGAIN         
+========================================

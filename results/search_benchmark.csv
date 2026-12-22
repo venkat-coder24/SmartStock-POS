@@ -1,0 +1,3 @@
+Algorithm,Products,TotalQueries,TotalTime_us,AverageTime_us
+Linear Search,10000,6000,448069,74.6782
+Binary Search,10000,6000,1327.53,0.221255
