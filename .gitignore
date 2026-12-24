@@ -1,0 +1,21 @@
+# Compiled executables
+smartstock
+memory_analysis
+search_benchmark
+test_smartstock
+test_reorder
+inventory_test
+product_test
+*.exe
+*.o
+
+# Python generated files
+__pycache__/
+*.pyc
+
+# IDE files
+.vscode/
+.idea/
+
+# Backup dataset (not required in submission)
+data/products_backup.csv
