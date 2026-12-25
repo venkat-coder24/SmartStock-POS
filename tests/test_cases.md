@@ -43,7 +43,19 @@
 | TC21 | Perform 6,000 benchmark queries | Execution times recorded |
 | TC22 | Generate analytics for sales history | Summary generated successfully |
 
-## 5. Performance Test Results
+## 5. Checkout Regression Test Results
+
+| Test ID | Test Description | Expected Result | Actual Result |
+|---|---|---|---|
+| TC23 | Purchase exact available stock and checkout | Checkout succeeds and stock becomes zero | PASS |
+| TC24 | Checkout with 0% discount | No discount; correct total | PASS |
+| TC25 | Checkout with 100% discount | Full discount; grand total is zero | PASS |
+| TC26 | Checkout with empty cart | Checkout rejected; no invoice created | PASS |
+| TC27 | Reject an over-stock add, then checkout | Add rejected; cart remains empty; checkout rejected | PASS |
+
+**Checkout regression result: 5 out of 5 tests passed.**
+
+## 6. Performance Test Results
 
 Dataset size: 10,000 products
 
@@ -51,11 +63,11 @@ Total queries per algorithm: 6,000
 
 | Algorithm | Execution Time |
 |---|---:|
-| Linear Search | 448069 µs |
-| Binary Search | 1327.53 µs |
+| Linear Search | 311584 µs |
+| Binary Search | 1692.36 µs |
 
-Binary search performed approximately 337.4 times faster than linear search in this experiment.
+Binary search performed approximately 184.1 times faster than linear search in this experiment.
 
-## 6. Conclusion
+## 7. Conclusion
 
 The test plan covers normal operations, invalid inputs, boundary conditions and large datasets. The benchmark demonstrates the performance advantage of binary search for the sorted product inventory.

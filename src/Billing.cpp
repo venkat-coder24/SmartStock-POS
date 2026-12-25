@@ -5,6 +5,7 @@
 #include <iomanip>
 #include <vector>
 #include <ctime>
+#include <filesystem>
 
 using namespace std;
 
@@ -86,10 +87,22 @@ bool Billing::checkout(
 
     invoice << fixed << setprecision(2);
 
+    time_t invoiceTime = time(nullptr);
+    tm* invoiceLocalTime = localtime(&invoiceTime);
+    char dateBuffer[16];
+    char timeBuffer[16];
+    strftime(dateBuffer, sizeof(dateBuffer), "%Y-%m-%d", invoiceLocalTime);
+    strftime(timeBuffer, sizeof(timeBuffer), "%H:%M:%S", invoiceLocalTime);
+    string invoiceNumber = filesystem::path(invoiceFilename).stem().string();
+
     invoice << "========================================\n";
     invoice << "             SMARTSTOCK POS             \n";
     invoice << "              SALES INVOICE             \n";
     invoice << "========================================\n";
+    invoice << "Invoice Number: " << invoiceNumber << "\n";
+    invoice << "Date: " << dateBuffer << "\n";
+    invoice << "Time: " << timeBuffer << "\n";
+    invoice << "----------------------------------------\n";
 
     for (const auto& item : billItems) {
 

@@ -61,7 +61,7 @@ Each product contains the following information:
 | Discount | Discount percentage |
 | Tax | Applicable tax percentage |
 
-The application provides product billing, checkout, sales analytics, inventory display and reorder recommendations.
+The application provides product billing, checkout, sales analytics, inventory display, reorder recommendations, product registration (menu option 6) and barcode product search (menu option 7). Numeric menu and quantity inputs are validated so non-numeric entries are rejected and re-prompted.
 
 ---
 
@@ -366,6 +366,8 @@ Responsibilities:
 7. An invoice is generated and sales information is recorded.
 8. Inventory stock is updated.
 9. Sales analytics and reorder recommendations can be accessed through the main menu.
+10. Product registration validates all six product fields, rejects commas in CSV text fields, prevents duplicate barcodes and saves the updated inventory.
+11. Product search uses the inventory binary-search implementation and displays the matching product.
 
 ## 4.3 Dataset Generation
 
@@ -394,7 +396,7 @@ Testing was performed to verify the correctness of the application and its major
 
 ## 5.1 Automated Core Tests
 
-The automated test program tests product creation, inventory operations, searching and cart management.
+The automated core test program tests product creation, inventory operations, searching and cart management. A separate checkout regression test verifies stock boundaries, discount edge cases and empty/rejected cart behaviour.
 
 | Test Case | Expected Behaviour | Result |
 |---|---|---|
@@ -413,9 +415,24 @@ The automated test program tests product creation, inventory operations, searchi
 | Empty cart validation | Validate empty cart | PASS |
 | Cart clearing | Clear all cart items | PASS |
 
-**Automated test result: 14 out of 14 tests passed.**
+**Automated core test result: 14 out of 14 tests passed in the existing core test suite.**
 
-## 5.2 Reorder Management Test
+## 5.2 Checkout Regression Tests
+
+The additional checkout test program covers the following cases:
+
+| Test Case | Expected Behaviour | Result |
+|---|---|---|
+| Exact available stock | Accept purchase equal to available stock and reduce stock to zero | PASS |
+| 0% discount | Apply no discount and calculate the full amount | PASS |
+| 100% discount | Apply full discount and produce zero taxable amount | PASS |
+| Empty cart | Reject checkout without creating an invoice | PASS |
+| Rejected add then checkout | Reject over-stock cart addition and reject checkout of the still-empty cart | PASS |
+
+The invoice now records a generated invoice number, transaction date and time.
+
+
+## 5.3 Reorder Management Test
 
 The reorder management module was tested using three sample products.
 
@@ -429,7 +446,7 @@ Total products requiring reorder: 3.
 
 The results confirm that products are identified and prioritized according to their stock levels.
 
-## 5.3 Billing and Sales Analytics Test
+## 5.4 Billing and Sales Analytics Test
 
 A successful checkout was performed using the Wireless Mouse product.
 
@@ -461,7 +478,7 @@ The popular products report correctly identified Wireless Mouse as the most popu
 
 # 6. Performance Analysis
 
-The project compares linear search and binary search using the same inventory dataset.
+The project compares the actual `Inventory::linearSearch()` and `Inventory::binarySearch()` methods using the same inventory dataset and identical queries.
 
 ## 6.1 Experimental Setup
 
@@ -477,8 +494,8 @@ The project compares linear search and binary search using the same inventory da
 |---|---:|---:|
 | Number of products | 10,000 | 10,000 |
 | Total queries | 6,000 | 6,000 |
-| Total time (microseconds) | 448069 | 1327.53 |
-| Average time (microseconds) | 74.6782 | 0.221255 |
+| Total time (microseconds) | 410715 | 2367.9 |
+| Average time (microseconds) | 68.4525 | 0.39465 |
 | Time complexity | O(n) | O(log n) |
 | Auxiliary space | O(1) | O(1) |
 
@@ -486,19 +503,19 @@ The project compares linear search and binary search using the same inventory da
 
 The measured total execution times were:
 
-Linear Search = 448069 microseconds
+Linear Search = 410715 microseconds
 
-Binary Search = 1327.53 microseconds
+Binary Search = 2367.9 microseconds
 
 Speedup:
 
 Speedup = Linear Search Time / Binary Search Time
 
-Speedup = 448069 / 1327.53
+Speedup = 410715 / 2367.9
 
-Speedup ≈ 337.4
+Speedup ≈ 173.4
 
-Binary search was approximately 337 times faster than linear search in this experiment.
+Binary search was approximately 173.4 times faster than linear search in this experiment.
 
 This demonstrates the advantage of maintaining sorted inventory records and using binary search for barcode-based retrieval.
 
@@ -588,8 +605,8 @@ SmartStock POS demonstrates the practical application of data structures and alg
 
 The system successfully integrates vectors, unordered maps and priority queues to support inventory storage, cart operations and reorder recommendations.
 
-The implementation was tested using automated test cases, billing operations, sales analytics and reorder management. All 14 core automated tests passed, and the reorder test correctly identified products requiring restocking.
+The implementation includes automated core tests, checkout regression tests, billing operations, sales analytics and reorder management. The core suite contains 14 tests; the checkout suite adds five cases for exact stock, discount boundaries, empty carts and rejected additions. The reorder test checks product prioritization.
 
-The search benchmark using 10,000 products showed that binary search was approximately 337 times faster than linear search in the measured experiment.
+The search benchmark using 10,000 products showed that binary search was approximately 173.4 times faster than linear search in the measured experiment.
 
 The project highlights the importance of selecting suitable data structures to improve application efficiency, scalability and reliability in real-world retail systems.

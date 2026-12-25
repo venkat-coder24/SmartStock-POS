@@ -8,6 +8,7 @@ The application uses efficient data structures and algorithms to support retail 
 ## Features
 
 - Product registration and inventory management.
+- Numeric input validation and recovery from non-numeric menu input.
 - Barcode-based product searching.
 - Linear search and binary search.
 - Shopping cart management.
@@ -133,6 +134,8 @@ The application provides the following operations:
 3. Smart Reorder Recommendations
 4. Display Inventory
 5. Exit
+6. Register Product
+7. Search Product
 
 ## Automated Testing
 
@@ -160,6 +163,20 @@ Run:
 ./test_reorder
 ```
 
+Compile the checkout regression tests:
+
+```bash
+g++ -std=c++17 -Iinclude tests/test_checkout.cpp src/Product.cpp src/Inventory.cpp src/Cart.cpp src/Billing.cpp -o test_checkout
+```
+
+Run:
+
+```bash
+./test_checkout
+```
+
+The checkout tests cover exact-stock purchases, 0% and 100% discounts, empty-cart checkout, and a rejected cart addition followed by checkout. Temporary invoice files are written under `tests/tmp/`; the original sales history is restored after the test run.
+
 ## Performance Benchmark
 
 Compile the search benchmark:
@@ -174,7 +191,7 @@ Run:
 ./search_benchmark
 ```
 
-The benchmark compares linear and binary search using 10,000 products and saves the results in `results/search_benchmark.csv`.
+The benchmark calls the `Inventory::linearSearch()` and `Inventory::binarySearch()` implementations directly using the same 10,000-product dataset and query set. Results are saved in `results/search_benchmark.csv`.
 
 Generate the performance graph:
 
@@ -204,12 +221,12 @@ The recorded search benchmark produced the following results:
 
 | Metric | Linear Search | Binary Search |
 |---|---:|---:|
-| Total execution time | 448069 µs | 1327.53 µs |
-| Average execution time | 74.6782 µs | 0.221255 µs |
+| Total execution time | 311584 µs | 1692.36 µs |
+| Average execution time | 51.9307 µs | 0.28206 µs |
 | Time complexity | O(n) | O(log n) |
 | Auxiliary space | O(1) | O(1) |
 
-Binary search was approximately 337 times faster in the recorded experiment.
+Binary search was approximately 184 times faster in the recorded experiment.
 
 The inventory memory analysis estimated 1536 KB for vector element storage, excluding dynamically allocated string buffers and other overhead.
 

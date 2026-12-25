@@ -5,41 +5,10 @@
 #include <fstream>
 #include <chrono>
 #include <vector>
-#include <algorithm>
 #include <random>
 
 using namespace std;
 using namespace chrono;
-
-// Linear search
-Product* linearSearch(const vector<Product>& products,
-                      const string& barcode) {
-    for (const auto& product : products) {
-        if (product.getBarcode() == barcode) {
-            return const_cast<Product*>(&product);
-        }
-    }
-    return nullptr;
-}
-
-// Binary search
-Product* binarySearch(const vector<Product>& products,
-                      const string& barcode) {
-    auto it = lower_bound(
-        products.begin(),
-        products.end(),
-        barcode,
-        [](const Product& product, const string& key) {
-            return product.getBarcode() < key;
-        }
-    );
-
-    if (it != products.end() && it->getBarcode() == barcode) {
-        return const_cast<Product*>(&(*it));
-    }
-
-    return nullptr;
-}
 
 int main() {
     Inventory inventory;
@@ -83,7 +52,7 @@ int main() {
 
     for (int r = 0; r < repetitions; r++) {
         for (const string& barcode : queries) {
-            if (linearSearch(products, barcode) != nullptr) {
+            if (inventory.linearSearch(barcode) != nullptr) {
                 foundCount++;
             }
         }
@@ -96,7 +65,7 @@ int main() {
 
     for (int r = 0; r < repetitions; r++) {
         for (const string& barcode : queries) {
-            if (binarySearch(products, barcode) != nullptr) {
+            if (inventory.binarySearch(barcode) != nullptr) {
                 foundCount++;
             }
         }

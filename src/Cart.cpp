@@ -21,7 +21,8 @@ bool Cart::addItem(
         return false;
     }
 
-    int currentQuantity = items[barcode];
+    auto existing = items.find(barcode);
+    int currentQuantity = existing == items.end() ? 0 : existing->second;
 
     if (currentQuantity + quantity > product->getStock()) {
         cout << "Insufficient stock!\n";

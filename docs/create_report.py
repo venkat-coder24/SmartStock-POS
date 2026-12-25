@@ -88,8 +88,8 @@ styles.add(ParagraphStyle(
     name="ReportBody",
     parent=styles["BodyText"],
     fontName="Helvetica",
-    fontSize=7.2,
-    leading=7.5,
+    fontSize=7.0,
+    leading=7.2,
     textColor=DARK,
     spaceAfter=0.5,
     alignment=TA_LEFT
@@ -106,8 +106,8 @@ styles.add(ParagraphStyle(
 styles.add(ParagraphStyle(
     name="TableText",
     parent=styles["ReportBody"],
-    fontSize=6.3,
-    leading=6.6,
+    fontSize=6.1,
+    leading=6.3,
     spaceAfter=0
 ))
 
@@ -184,8 +184,8 @@ def make_table(rows, width):
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
         ("LEFTPADDING", (0, 0), (-1, -1), 5),
         ("RIGHTPADDING", (0, 0), (-1, -1), 5),
-        ("TOPPADDING", (0, 0), (-1, -1), 2),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
+        ("TOPPADDING", (0, 0), (-1, -1), 1.5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
     ]))
     return table
 
@@ -338,8 +338,8 @@ doc = SimpleDocTemplate(
     pagesize=A4,
     rightMargin=12 * mm,
     leftMargin=12 * mm,
-    topMargin=8 * mm,
-    bottomMargin=8 * mm,
+    topMargin=6 * mm,
+    bottomMargin=6 * mm,
     title="SmartStock POS - Technical Project Report",
     author="SmartStock POS Project"
 )

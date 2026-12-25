@@ -1,0 +1,25 @@
+========================================
+             SMARTSTOCK POS             
+              SALES INVOICE             
+========================================
+Invoice Number: invoice_20261224_173806_127
+Date: 2026-12-24
+Time: 17:38:06
+----------------------------------------
+
+Product: Test Keyboard
+Barcode: 999999999999
+Quantity: 2
+Unit Price: Rs. 1500.00
+Discount: Rs. 300.00
+GST: Rs. 486.00
+Amount: Rs. 3186.00
+----------------------------------------
+
+Subtotal: Rs. 3000.00
+Total Discount: Rs. 300.00
+Total GST: Rs. 486.00
+Grand Total: Rs. 3186.00
+========================================
+          THANK YOU! VISIT AGAIN         
+========================================
